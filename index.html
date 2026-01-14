@@ -1,0 +1,211 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Focus Hub & Day Guide</title>
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #10b981;
+            --accent-color: #f59e0b;
+            --text-color: #1f2937;
+            --bg-color: #f9fafb;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #1e40af);
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .lang-container { position: absolute; top: 10px; right: 10px; }
+        select { padding: 5px; border-radius: 5px; border: none; cursor: pointer; }
+
+        main { max-width: 900px; margin: -3rem auto 3rem; padding: 0 1rem; }
+
+        .card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        /* Timer & Sound Styles */
+        #timer-display { font-size: 5rem; font-weight: 800; color: var(--primary-color); margin: 1rem 0; font-variant-numeric: tabular-nums; }
+        .btn { padding: 0.8rem 2rem; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; margin: 0.5rem; }
+        .btn-start { background: var(--secondary-color); color: white; }
+        .btn-reset { background: #9ca3af; color: white; }
+        .sound-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+        .sound-btn { background: #f3f4f6; border: 2px solid transparent; padding: 1rem; border-radius: 10px; cursor: pointer; }
+        .sound-btn.active { border-color: var(--primary-color); background: #eff6ff; }
+
+        /* --- NEW: Day Management Guide Styles --- */
+        .guide-section { text-align: left; }
+        .guide-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-left: 4px solid var(--accent-color);
+            background: #fffcf5;
+            border-radius: 0 10px 10px 0;
+        }
+        .step-icon { font-size: 2rem; margin-right: 1rem; }
+        .step-content h3 { margin: 0; color: #b45309; }
+        
+        .todo-item {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            background: #f8fafc;
+            margin-top: 5px;
+            border-radius: 5px;
+        }
+        input[type="checkbox"] { margin-right: 10px; width: 18px; height: 18px; }
+
+        footer { text-align: center; padding: 2rem; color: #6b7280; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="lang-container">
+            <select id="langSwitcher" onchange="changeLanguage()">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+            </select>
+        </div>
+        <h1 id="main-title">Global Focus Hub</h1>
+        <p id="main-subtitle">Manage your time, master your life.</p>
+    </header>
+
+    <main>
+        <div class="card">
+            <h2 id="focus-heading">1. Deep Work Timer</h2>
+            <div id="timer-display">25:00</div>
+            <button class="btn btn-start" onclick="toggleTimer()" id="startBtn">Start Focus</button>
+            <button class="btn btn-reset" onclick="resetTimer()">Reset</button>
+            
+            <div class="sound-grid">
+                <button class="sound-btn" onclick="toggleSound('rain', this)"><span>🌧️</span> Rain</button>
+                <button class="sound-btn" onclick="toggleSound('lofi', this)"><span>☕</span> Lofi</button>
+            </div>
+        </div>
+
+        <div class="card guide-section">
+            <h2 id="guide-title">2. Your Master Day Guide</h2>
+            <p>How to organize 24 hours for maximum success:</p>
+
+            <div class="guide-step">
+                <div class="step-icon">🌅</div>
+                <div class="step-content">
+                    <h3 id="step1-title">The Morning: High Energy</h3>
+                    <p id="step1-text">Do your hardest task first. Science shows your "willpower battery" is fullest in the morning.</p>
+                </div>
+            </div>
+
+            <div class="guide-step" style="border-left-color: var(--primary-color); background: #f0f7ff;">
+                <div class="step-icon">☀️</div>
+                <div class="step-content">
+                    <h3 id="step2-title">The Afternoon: Management</h3>
+                    <p id="step2-text">Energy usually drops after lunch. Use this time for emails, meetings, or organizing notes.</p>
+                </div>
+            </div>
+
+            <div class="guide-step" style="border-left-color: #6b7280; background: #f9fafb;">
+                <div class="step-icon">🌙</div>
+                <div class="step-content">
+                    <h3 id="step3-title">The Evening: Recovery</h3>
+                    <p id="step3-text">No screens 1 hour before bed. Plan your 3 main goals for tomorrow so you wake up with a plan.</p>
+                </div>
+            </div>
+
+            <hr>
+            <h3>Quick Commitment Checklist</h3>
+            <div class="todo-item"><input type="checkbox"> <span>Define top 3 goals for today</span></div>
+            <div class="todo-item"><input type="checkbox"> <span>Start one Pomodoro session (25m)</span></div>
+            <div class="todo-item"><input type="checkbox"> <span>Drink a glass of water</span></div>
+        </div>
+    </main>
+
+    <audio id="audio-rain" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    <audio id="audio-lofi" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"></audio>
+
+    <footer>
+        <p>&copy; 2026 Global Focus Hub. Designed for global students.</p>
+    </footer>
+
+    <script>
+        // --- TRANSLATION DATA ---
+        const translations = {
+            en: {
+                title: "Global Focus Hub",
+                subtitle: "Manage your time, master your life.",
+                guideTitle: "2. Your Master Day Guide",
+                s1t: "The Morning: High Energy", s1p: "Do your hardest task first when willpower is high.",
+                s2t: "The Afternoon: Management", s2p: "Handle emails and chores when energy dips.",
+                s3t: "The Evening: Recovery", s3p: "Plan for tomorrow and disconnect from screens."
+            },
+            es: {
+                title: "Centro de Enfoque Global",
+                subtitle: "Gestiona tu tiempo, domina tu vida.",
+                guideTitle: "2. Tu Guía Maestra del Día",
+                s1t: "La Mañana: Energía Alta", s1p: "Haz la tarea más difícil primero cuando la voluntad es alta.",
+                s2t: "La Tarde: Gestión", s2p: "Gestiona correos y tareas cuando la energía baje.",
+                s3t: "La Noche: Recuperación", s3p: "Planifica para mañana y desconéctate de las pantallas."
+            }
+        };
+
+        function changeLanguage() {
+            const l = document.getElementById('langSwitcher').value;
+            const t = translations[l];
+            document.getElementById('main-title').innerText = t.title;
+            document.getElementById('main-subtitle').innerText = t.subtitle;
+            document.getElementById('guide-title').innerText = t.guideTitle;
+            document.getElementById('step1-title').innerText = t.s1t;
+            document.getElementById('step1-text').innerText = t.s1p;
+            document.getElementById('step2-title').innerText = t.s2t;
+            document.getElementById('step2-text').innerText = t.s2p;
+            document.getElementById('step3-title').innerText = t.s3t;
+            document.getElementById('step3-text').innerText = t.s3p;
+        }
+
+        // --- TIMER & SOUND LOGIC ---
+        let timeLeft = 25 * 60; let timerId = null; let currentAudio = null;
+        function updateDisplay() {
+            const m = Math.floor(timeLeft / 60); const s = timeLeft % 60;
+            document.getElementById('timer-display').textContent = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        }
+        function toggleTimer() {
+            if (timerId) { clearInterval(timerId); timerId = null; document.getElementById('startBtn').innerText = "Start"; }
+            else { 
+                document.getElementById('startBtn').innerText = "Pause";
+                timerId = setInterval(() => { timeLeft--; updateDisplay(); if(timeLeft<=0){ clearInterval(timerId); alert("Time's up!"); resetTimer(); } }, 1000);
+            }
+        }
+        function resetTimer() { clearInterval(timerId); timerId = null; timeLeft = 25 * 60; updateDisplay(); document.getElementById('startBtn').innerText = "Start"; }
+        function toggleSound(type, btn) {
+            const audio = document.getElementById(`audio-${type}`);
+            document.querySelectorAll('.sound-btn').forEach(b => b.classList.remove('active'));
+            if (currentAudio === audio) { audio.pause(); currentAudio = null; }
+            else { if (currentAudio) currentAudio.pause(); audio.play(); currentAudio = audio; btn.classList.add('active'); }
+        }
+    </script>
+</body>
+</html>
